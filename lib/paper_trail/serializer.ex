@@ -201,7 +201,7 @@ defmodule PaperTrail.Serializer do
 
     field_values
     |> Map.merge(embed_values)
-    |> schema.__struct__()
+    |> then(&struct(schema, &1))
   end
 
   defp serialize_model_field_changes(%Ecto.Changeset{data: %schema{}, changes: changes}) do
