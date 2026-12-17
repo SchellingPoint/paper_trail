@@ -79,6 +79,7 @@ defmodule PaperTrailTest do
              item_id: company.id,
              item_changes: company,
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -154,6 +155,7 @@ defmodule PaperTrailTest do
              item_id: company.id,
              item_changes: company,
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -202,6 +204,7 @@ defmodule PaperTrailTest do
                location: %{country: "Chile"}
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -253,6 +256,7 @@ defmodule PaperTrailTest do
                location: %{country: "Chile"}
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -304,6 +308,7 @@ defmodule PaperTrailTest do
                location: %{country: "Chile"}
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -383,6 +388,7 @@ defmodule PaperTrailTest do
                location: %{country: "Chile"}
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -440,6 +446,7 @@ defmodule PaperTrailTest do
                location: %{country: "Chile"}
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -511,6 +518,7 @@ defmodule PaperTrailTest do
              item_id: person.id,
              item_changes: person,
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{linkname: "izelnakri"}
            }
@@ -582,6 +590,7 @@ defmodule PaperTrailTest do
                company_id: initial_company_insertion[:model].id
              },
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{linkname: "izelnakri"}
            }
@@ -655,6 +664,7 @@ defmodule PaperTrailTest do
                singular: nil
              },
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{linkname: "izelnakri"}
            }

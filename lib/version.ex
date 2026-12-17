@@ -19,6 +19,10 @@ defmodule PaperTrail.Version do
     field(:item_changes, :map)
     field(:originator_id, RepoClient.originator_type())
 
+    if RepoClient.originator_permalink() do
+      field(:originator_permalink, :string)
+    end
+
     field(:origin, :string, read_after_writes: RepoClient.origin_read_after_writes())
 
     field(:meta, :map)

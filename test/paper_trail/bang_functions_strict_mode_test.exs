@@ -73,6 +73,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: company.id,
              item_changes: convert_to_string_map(company),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -110,6 +111,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: company.id,
              item_changes: convert_to_string_map(company),
              originator_id: nil,
+             originator_permalink: nil,
              origin: nil,
              meta: nil
            }
@@ -187,6 +189,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_company_version.id
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -259,6 +262,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_company_version.id
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -327,6 +331,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: person.id,
              item_changes: convert_to_string_map(person),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -404,6 +409,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  company_id: inserted_initial_company.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -479,6 +485,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_person_version.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -525,6 +532,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: company.id,
              item_changes: convert_to_string_map(company),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -571,6 +579,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: company.id,
              item_changes: convert_to_string_map(company),
              originator_id: nil,
+             originator_permalink: nil,
              origin: nil,
              meta: nil
            }
@@ -638,6 +647,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_company_version.id
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -717,6 +727,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_company_version.id
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -796,6 +807,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
              item_id: person.id,
              item_changes: convert_to_string_map(person),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -884,6 +896,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  company_id: inserted_initial_company.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -974,6 +987,7 @@ defmodule PaperTrailTest.StrictModeBangFunctions do
                  current_version_id: updated_person_version.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }

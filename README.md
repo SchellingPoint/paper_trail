@@ -107,7 +107,7 @@ The library source code is minimal and well tested. It is suggested to read the 
 
 ## Installation
 
-1.  Add paper_trail to your list of dependencies in `mix.exs`:
+1. Add paper_trail to your list of dependencies in `mix.exs`:
 
     ```elixir
     def deps do
@@ -115,18 +115,18 @@ The library source code is minimal and well tested. It is suggested to read the 
     end
     ```
 
-2.  Configure paper_trail to use your application repo in `config/config.exs`:
+2. Configure paper_trail to use your application repo in `config/config.exs`:
 
     ```elixir
     config :paper_trail, repo: YourApplicationName.Repo
     # if you don't specify this PaperTrail will assume your repo name is Repo
     ```
 
-3.  Install and compile your dependency:
+3. Install and compile your dependency:
 
     ```mix deps.get && mix compile```
 
-4.  Run this command to generate the migration:
+4. Run this command to generate the migration:
 
     ```mix papertrail.install```
 
@@ -134,7 +134,7 @@ The library source code is minimal and well tested. It is suggested to read the 
     using UUID or other types for your primary keys before you execute
     `mix ecto.migrate`.
 
-5.  Run the migration:
+5. Run the migration:
 
     ```mix ecto.migrate```
 
@@ -144,7 +144,7 @@ Your application is now ready to collect some history!
 
 YES! Make sure you do the steps above.
 
-### %PaperTrail.Version{} fields:
+### %PaperTrail.Version{} fields
 
 | Column Name   | Type    | Description                | Entry Method             |
 | ------------- | ------- | -------------------------- | ------------------------ |
@@ -200,9 +200,10 @@ config :paper_trail, dumped_types: [MyApp.Encrypted.Binary, MyApp.Encrypted.Map]
 
 To read one back, `Base.decode64!/1` it and pass the result to the type's `load/1`.
 
-### Version origin references:
+### Version origin references
 
 PaperTrail records have a string field called ```origin```. ```PaperTrail.insert/2```, ```PaperTrail.update/2```, ```PaperTrail.delete/2``` functions accept a second argument to describe the origin of this version:
+
 ```elixir
 PaperTrail.update(changeset, origin: "migration")
 # or:
@@ -227,6 +228,26 @@ config :paper_trail, originator: [name: :user, model: YourApp.User]
 
 Note: You will need to recompile your deps after you have added the config for originator.
 
+To record a field of the originator beside its id, such as a permalink that
+outlives the originator's numeric id, name the field with
+`:originator_permalink`. Versions then get an `originator_permalink` string
+field, set from that field of the originator, and the `versions` table needs
+the column:
+
+```elixir
+config :paper_trail,
+  originator: [name: :user, model: YourApp.User],
+  originator_permalink: :permalink
+```
+
+```elixir
+alter table(:versions) do
+  add :originator_permalink, :string
+end
+```
+
+The setting is read at compile time, so recompile the dep after changing it.
+
 Then originator name could be used for querying and preloading. Originator setting must be done via ```:originator``` or originator name that is defined in the paper_trail configuration:
 
 ```elixir
@@ -244,6 +265,7 @@ PaperTrail.delete(edit_changeset, user: user)
 Also make sure you have the foreign-key constraint in the database and in your version migration file.
 
 ### Storing version meta data
+
 You might want to add some meta data that doesn't belong to ``originator`` and ``origin`` fields. Such data could be stored in one object named ```meta``` in paper_trail versions. Meta field could be passed as the second optional parameter to PaperTrail.insert/2, PaperTrail.update/2, PaperTrail.delete/2 functions:
 
 ```elixir
@@ -261,6 +283,7 @@ deleted_company = Company.changeset(edited_company, %{})
 ```
 
 # Strict mode
+
 This is a feature more suitable for larger applications. Models can keep their version references via foreign key constraints. Therefore it would be impossible to delete the first and current version of a model if the model exists in the database, it also makes querying easier and the whole design more relational database/SQL friendly. In order to enable strict mode:
 
 ```elixir
@@ -342,7 +365,7 @@ edited_company = Company.changeset(company, %{name: "Acme Inc."}) |> PaperTrail.
 
 Additionally, you can put a null constraint on ```origin``` column, you should always put an ```origin``` reference to describe who makes the change. This is important for big applications because a model can change from many sources.
 
-### Bang(!) functions:
+### Bang(!) functions
 
 PaperTrail also supports ```PaperTrail.insert!```, ```PaperTrail.update!```, ```PaperTrail.delete!```. Naming of these functions intentionally match ```Repo.insert!```, ```Repo.update!```, ```Repo.delete!``` functions. If PaperTrail is on strict_mode these bang functions will update the version references of the model just like the normal PaperTrail operations.
 
@@ -488,7 +511,7 @@ Note: You will need to recompile your deps after you have added the config for t
 
 ## Postgres datatype support
 
-PaperTrail serializes the version data in JSON and not all native Postgres data types are supported directly. [Composite types](https://www.postgresql.org/docs/current/rowtypes.html#:~:text=A%20composite%20type%20represents%20the,be%20of%20a%20composite%20type.) and [range types](https://www.postgresql.org/docs/current/rangetypes.html) are two examples which have no native JSON representation. 
+PaperTrail serializes the version data in JSON and not all native Postgres data types are supported directly. [Composite types](https://www.postgresql.org/docs/current/rowtypes.html#:~:text=A%20composite%20type%20represents%20the,be%20of%20a%20composite%20type.) and [range types](https://www.postgresql.org/docs/current/rangetypes.html) are two examples which have no native JSON representation.
 
 Developers may derive their own [Jason encoder](https://hexdocs.pm/jason/Jason.Encoder.html) for such types. It should be noted that an encoder can only be defined for a native Elixir base type or `struct` once in an application and therefore there is a small risk of conflicting encoders.
 
@@ -507,7 +530,9 @@ mix test --trace
 ```
 
 # Credits
+
 Many thanks to:
+
 - [Jose Pablo Castro](https://github.com/josepablocastro) - Built the repo configuration for paper_trail
 - [Harold Tafur](https://github.com/hdtafur) - Built the `:ecto_options` option for PaperTrail inserts
 - [Florian Gerhardt](https://github.com/FlorianGerhardt) - Fixed rare compile errors for PaperTrail repos
@@ -533,6 +558,7 @@ Many thanks to:
 - [Izel Nakri](https://github.com/izelnakri) - The Originator of this library. See what I did there ;)
 
 Additional thanks to:
+
 - [Ruby paper_trail gem](https://github.com/airblade/paper_trail) - Initial inspiration of this project.
 - [Ecto](https://github.com/elixir-ecto/ecto) - For the great API.
 

@@ -3,7 +3,10 @@ import Config
 config :paper_trail,
   ecto_repos: [PaperTrail.Repo, PaperTrail.UUIDRepo, PaperTrail.UUIDWithCustomNameRepo]
 
-config :paper_trail, repo: PaperTrail.Repo, originator: [name: :user, model: User]
+config :paper_trail,
+  repo: PaperTrail.Repo,
+  originator: [name: :user, model: User],
+  originator_permalink: :username
 
 config :paper_trail, PaperTrail.Repo,
   adapter: Ecto.Adapters.Postgres,

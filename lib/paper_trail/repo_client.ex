@@ -8,6 +8,7 @@ defmodule PaperTrail.RepoClient do
   def item_type, do: env(:item_type, :integer)
   def originator_type, do: env(:originator_type, :integer)
   def originator_relationship_opts, do: env(:originator_relationship_options, [])
+  def originator_permalink, do: env(:originator_permalink, nil)
   def timestamps_type, do: env(:timestamps_type, :utc_datetime)
   def origin_read_after_writes(), do: env(:origin_read_after_writes, true)
   def dumped_types, do: env(:dumped_types, [])
