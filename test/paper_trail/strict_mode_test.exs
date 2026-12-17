@@ -75,6 +75,7 @@ defmodule PaperTrailStrictModeTest do
              item_id: company.id,
              item_changes: company,
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -113,6 +114,7 @@ defmodule PaperTrailStrictModeTest do
              item_id: company.id,
              item_changes: company,
              originator_id: nil,
+             originator_permalink: nil,
              origin: nil,
              meta: nil
            }
@@ -196,6 +198,7 @@ defmodule PaperTrailStrictModeTest do
                current_version_id: version.id
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -277,6 +280,7 @@ defmodule PaperTrailStrictModeTest do
                current_version_id: update_company_result[:version].id
              },
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -347,6 +351,7 @@ defmodule PaperTrailStrictModeTest do
              item_id: person.id,
              item_changes: person,
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{linkname: "izelnakri"}
            }
@@ -420,6 +425,7 @@ defmodule PaperTrailStrictModeTest do
                company_id: insert_company_result[:model].id
              },
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{linkname: "izelnakri"}
            }
@@ -491,6 +497,7 @@ defmodule PaperTrailStrictModeTest do
                current_version_id: update_person_result[:version].id
              },
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{linkname: "izelnakri"}
            }

@@ -32,6 +32,7 @@ defmodule PaperTrail.Serializer do
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
 
@@ -53,6 +54,7 @@ defmodule PaperTrail.Serializer do
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
 
@@ -74,6 +76,7 @@ defmodule PaperTrail.Serializer do
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
 
@@ -236,4 +239,15 @@ defmodule PaperTrail.Serializer do
       end
     end)
   end
+
+  # Copies the originator's permalink field, named by the :originator_permalink
+  # setting, into the version. Without the setting the version has no such field.
+  defp put_originator_permalink(version, originator_ref),
+    do: put_originator_permalink(version, originator_ref, RepoClient.originator_permalink())
+
+  defp put_originator_permalink(version, _originator_ref, nil), do: version
+  defp put_originator_permalink(version, nil, _field), do: version
+
+  defp put_originator_permalink(version, originator_ref, field) when is_map(originator_ref),
+    do: %{version | originator_permalink: Map.get(originator_ref, field)}
 end

@@ -71,6 +71,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
              item_id: company.id,
              item_changes: company |> serialize |> convert_to_string_map,
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -147,6 +148,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  facebook: "acme.llc"
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -197,6 +199,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  facebook: "acme.llc"
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -265,6 +268,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  location: nil
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -336,6 +340,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
              item_id: person.id,
              item_changes: convert_to_string_map(person),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -442,6 +447,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  company_id: inserted_initial_company.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -554,6 +560,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  singular: nil
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -631,6 +638,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
              item_id: company.id,
              item_changes: company |> serialize |> convert_to_string_map,
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -693,6 +701,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  facebook: "acme.llc"
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -750,6 +759,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  facebook: "acme.llc"
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -828,6 +838,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  location: nil
                }),
              originator_id: user.id,
+             originator_permalink: user.username,
              origin: nil,
              meta: nil
            }
@@ -912,6 +923,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
              item_id: person.id,
              item_changes: convert_to_string_map(person),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -992,6 +1004,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  company_id: inserted_initial_company.id
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "scraper",
              meta: %{"linkname" => "izelnakri"}
            }
@@ -1074,6 +1087,7 @@ defmodule PaperTrailTest.SimpleModeBangFunctions do
                  singular: nil
                }),
              originator_id: nil,
+             originator_permalink: nil,
              origin: "admin",
              meta: %{"linkname" => "izelnakri"}
            }

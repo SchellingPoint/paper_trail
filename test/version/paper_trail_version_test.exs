@@ -78,6 +78,7 @@ defmodule PaperTrailTest.Version do
         :id,
         :meta,
         :originator_id,
+        :originator_permalink,
         :inserted_at
       ])
 
@@ -114,6 +115,7 @@ defmodule PaperTrailTest.Version do
         :id,
         :meta,
         :originator_id,
+        :originator_permalink,
         :inserted_at
       ])
 
