@@ -248,6 +248,18 @@ end
 
 The setting is read at compile time, so recompile the dep after changing it.
 
+Once every version carries the permalink, set `originator_id: false` to stop
+using the id: versions then have no `originator_id` field, no originator
+association and no `originator_id` in the changeset's cast fields, so the
+column can be dropped. Also read at compile time.
+
+```elixir
+config :paper_trail,
+  originator: [name: :user, model: YourApp.User],
+  originator_permalink: :permalink,
+  originator_id: false
+```
+
 Then originator name could be used for querying and preloading. Originator setting must be done via ```:originator``` or originator name that is defined in the paper_trail configuration:
 
 ```elixir

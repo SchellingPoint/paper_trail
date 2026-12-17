@@ -23,15 +23,10 @@ defmodule PaperTrail.Serializer do
       item_type: get_item_type(model),
       item_id: get_model_id(model),
       item_changes: serialize(model),
-      originator_id:
-        case originator_ref do
-          nil -> nil
-          %{id: id} -> id
-          model when is_struct(model) -> get_model_id(originator_ref)
-        end,
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_id(originator_ref)
     |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
@@ -45,15 +40,10 @@ defmodule PaperTrail.Serializer do
       item_type: get_item_type(changeset),
       item_id: get_model_id(changeset),
       item_changes: serialize_changes(changeset),
-      originator_id:
-        case originator_ref do
-          nil -> nil
-          %{id: id} -> id
-          model when is_struct(model) -> get_model_id(originator_ref)
-        end,
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_id(originator_ref)
     |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
@@ -67,15 +57,10 @@ defmodule PaperTrail.Serializer do
       item_type: get_item_type(model_or_changeset),
       item_id: get_model_id(model_or_changeset),
       item_changes: serialize(model_or_changeset),
-      originator_id:
-        case originator_ref do
-          nil -> nil
-          %{id: id} -> id
-          model when is_struct(model) -> get_model_id(originator_ref)
-        end,
       origin: options[:origin],
       meta: options[:meta]
     }
+    |> put_originator_id(originator_ref)
     |> put_originator_permalink(originator_ref)
     |> add_prefix(options[:prefix])
   end
@@ -239,6 +224,18 @@ defmodule PaperTrail.Serializer do
       end
     end)
   end
+
+  # Sets the originator's id, unless the :originator_id setting is false, when
+  # the version has no originator_id field.
+  defp put_originator_id(version, originator_ref),
+    do: put_originator_id(version, originator_ref, RepoClient.originator_id?())
+
+  defp put_originator_id(version, _originator_ref, false), do: version
+  defp put_originator_id(version, nil, true), do: %{version | originator_id: nil}
+  defp put_originator_id(version, %{id: id}, true), do: %{version | originator_id: id}
+
+  defp put_originator_id(version, originator_ref, true) when is_struct(originator_ref),
+    do: %{version | originator_id: get_model_id(originator_ref)}
 
   # Copies the originator's permalink field, named by the :originator_permalink
   # setting, into the version. Without the setting the version has no such field.

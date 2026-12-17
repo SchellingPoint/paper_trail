@@ -17,7 +17,10 @@ defmodule PaperTrail.Version do
     field(:item_type, :string)
     field(:item_id, RepoClient.item_type())
     field(:item_changes, :map)
-    field(:originator_id, RepoClient.originator_type())
+
+    if RepoClient.originator_id?() do
+      field(:originator_id, RepoClient.originator_type())
+    end
 
     if RepoClient.originator_permalink() do
       field(:originator_permalink, :string)
@@ -27,7 +30,7 @@ defmodule PaperTrail.Version do
 
     field(:meta, :map)
 
-    if RepoClient.originator() do
+    if RepoClient.originator() && RepoClient.originator_id?() do
       belongs_to(
         RepoClient.originator()[:name],
         RepoClient.originator()[:model],
@@ -45,9 +48,12 @@ defmodule PaperTrail.Version do
     )
   end
 
+  @cast_fields [:item_type, :item_id, :item_changes, :origin, :meta] ++
+                 if(RepoClient.originator_id?(), do: [:originator_id], else: [])
+
   def changeset(model, params \\ %{}) do
     model
-    |> cast(params, [:item_type, :item_id, :item_changes, :origin, :originator_id, :meta])
+    |> cast(params, @cast_fields)
     |> validate_required([:event, :item_type, :item_id, :item_changes])
   end
 
